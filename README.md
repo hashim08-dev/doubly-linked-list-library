@@ -65,9 +65,9 @@ A beginner-friendly, C-style doubly linked list written from scratch in C++. It 
 
 ## Things to Know
 
-* **The list stores copies.** Your original variable can go out of scope or change after inserting, and the list is not affected.
-* **`iteratorValue` points at the list's own copy.** It stays valid only until that element is deleted.
-* **Iterators and deletion.** The list does not track its iterators. If you delete the element an iterator is on, that iterator is left dangling, so move it or destroy it first. Destroy all iterators before calling `destroyList`.
-* **`deleteValue` compares every byte** of the element. For structs, make sure unused bytes are the same each time (for example, give fields default values so the struct starts zero-filled).
-* **Check the iterator on empty lists.** `iteratorValue` returns `nullptr` when there is no current element, so check `getSize` or the return value before using it.
-* **Not implemented yet:** searching and sorting.
+* The list stores copies. Your original variable can go out of scope or change after inserting, and the list is not affected.
+* `iteratorValue` points at the list's own copy. It stays valid only until that element is deleted.
+* Iterators and deletion. The list does not track its iterators. If you delete the element an iterator is on, that iterator is left dangling, so move it or destroy it first. Destroy all iterators before calling `destroyList`.
+* `deleteValue` compares every byte of the element. For structs, make sure unused bytes are the same each time (for example, give fields default values so the struct starts zero-filled).
+* Check the iterator on empty lists. `iteratorValue` returns `nullptr` when there is no current element, so check `getSize` or the return value before using it.
+* Not implemented yet: searching and sorting.
