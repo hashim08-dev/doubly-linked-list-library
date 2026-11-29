@@ -1,165 +1,271 @@
 #include "list.h"
 #include <new>
+#include <cstdlib>
 using namespace std;
 
-typedef struct Node {
-	void* data = nullptr;
-	Node* next = nullptr;
-	Node* prev = nullptr;
+struct Node {
+    void* data = nullptr;
+    Node* next = nullptr;
+    Node* prev = nullptr;
 };
 
-typedef struct DoublyList {
-	Node* head = nullptr;
-	Node* tail = nullptr;
-	int size = 0;
-} dlist;
-
-typedef struct song {
-	char name[30];
-	char artist[30];
-	int duration;
+struct DoublyList {
+    Node* head = nullptr;
+    Node* tail = nullptr;
+    int size = 0;
+    int elemSize = 0; //size in bytes of one element
 };
 
-int getSize(const dlist* list) {
-	if (list == nullptr) return -1;
-	return list->size;
+struct ListIterator {
+    dlist* list = nullptr;
+    Node* current = nullptr;
+};
+
+static Node* makeNode(const dlist* list, const void* data) {
+    Node* newNode = new (nothrow) Node;
+    if (newNode == nullptr) return nullptr;
+    newNode->data = malloc(list->elemSize);
+    if (newNode->data == nullptr) {
+        delete newNode;
+        return nullptr;
+    }
+    char* to = (char*)newNode->data;
+    const char* from = (const char*)data;
+    for (int i = 0; i < list->elemSize; i++) {
+        to[i] = from[i];
+    }
+    return newNode;
 }
 
-dlist* createList() {
-	return new (nothrow) dlist;
+static void freeNode(Node* node) {
+    free(node->data);
+    delete node;
+}
+
+int getSize(const dlist* list) {
+    if (list == nullptr) return -1;
+    return list->size;
+}
+
+dlist* createList(int elemSize) {
+    if (elemSize <= 0) return nullptr;
+    dlist* list = new (nothrow) dlist;
+    if (list == nullptr) return nullptr;
+    list->elemSize = elemSize;
+    return list;
 }
 
 ListStatus insertHead(dlist* list, const void* data) {
-	if (list == nullptr || data == nullptr) return LIST_ERROR_NULL;
-	Node* newNode = new (nothrow) Node;
-	if (newNode == nullptr) return LIST_ERROR_ALLOCATION;
-	newNode->data = (void*)data;
-	if (list->size == 0) {
-		list->tail = list->head = newNode;
-		list->tail->next = list->head->prev = nullptr;
-		list->size++;
-		return LIST_SUCCESS;
-	}
-	newNode->next = list->head;
-	newNode->prev = nullptr;
-	list->head->prev = newNode;
-	list->head = newNode;
-	list->size++;
-	return LIST_SUCCESS;
+    if (list == nullptr || data == nullptr) return LIST_ERROR_NULL;
+    Node* newNode = makeNode(list, data);
+    if (newNode == nullptr) return LIST_ERROR_ALLOCATION;
+    if (list->size == 0) {
+        list->head = list->tail = newNode;
+    }
+    else {
+        newNode->next = list->head;
+        list->head->prev = newNode;
+        list->head = newNode;
+    }
+    list->size++;
+    return LIST_SUCCESS;
 }
 
 ListStatus insertTail(dlist* list, const void* data) {
-	if (list == nullptr || data == nullptr) return LIST_ERROR_NULL;
-	Node* newNode = new (nothrow) Node;
-	if (newNode == nullptr) return LIST_ERROR_ALLOCATION;
-	newNode->data = (void*)data;
-	if (list->size == 0) {
-		list->tail = list->head = newNode;
-		list->tail->next = list->head->prev = nullptr;
-		list->size++;
-		return LIST_SUCCESS;
-	}
-	newNode->prev = list->tail;
-	newNode->next = nullptr;
-	list->tail->next = newNode;
-	list->tail = newNode;
-	list->size++;
-	return LIST_SUCCESS;
+    if (list == nullptr || data == nullptr) return LIST_ERROR_NULL;
+    Node* newNode = makeNode(list, data);
+    if (newNode == nullptr) return LIST_ERROR_ALLOCATION;
+    if (list->size == 0) {
+        list->head = list->tail = newNode;
+    }
+    else {
+        newNode->prev = list->tail;
+        list->tail->next = newNode;
+        list->tail = newNode;
+    }
+    list->size++;
+    return LIST_SUCCESS;
 }
 
-ListStatus insertAt(dlist* list, int position, const void* data) {
-	if (list == nullptr || data == nullptr) return LIST_ERROR_NULL;
-	if (position < 1 || position > list->size + 1) return LIST_ERROR_INVALID_POSITION;
-	if (list->size == 0 || position == 1) return insertHead(list, data);
-	if (position == list->size + 1) return insertTail(list, data);
-	Node* newNode = new (nothrow) Node;
-	if (newNode == nullptr) return LIST_ERROR_ALLOCATION;
-	newNode->data = (void*)data;
-	Node* prev, * current;
-	current = list->head;
-	prev = nullptr;
-	for (int i = 2; i <= position; i++) {
-		prev = current;
-		current = current->next;
-		if (i == position) {
-			current->prev = newNode;
-			prev->next = newNode;
-			newNode->prev = prev;
-			newNode->next = current;
-		}
-	}
-	list->size++;
-	return LIST_SUCCESS;
+ListStatus insertAt(dlist* list, const void* data, int position) {
+    if (list == nullptr || data == nullptr) return LIST_ERROR_NULL;
+    if (position < 1 || position > list->size + 1) return LIST_ERROR_INVALID_POSITION;
+    if (position == 1) return insertHead(list, data);
+    if (position == list->size + 1) return insertTail(list, data);
+    Node* newNode = makeNode(list, data);
+    if (newNode == nullptr) return LIST_ERROR_ALLOCATION;
+    Node* current = list->head;
+    for (int i = 1; i < position; i++) {
+        current = current->next;
+    }
+    newNode->prev = current->prev;
+    newNode->next = current;
+    current->prev->next = newNode;
+    current->prev = newNode;
+    list->size++;
+    return LIST_SUCCESS;
 }
 
 ListStatus deleteHead(dlist* list) {
-	if (list == nullptr || list->size == 0) return LIST_ERROR_NULL;
-	if (list->size == 1) {
-		delete list->head;
-		list->head = list->tail = nullptr;
-	}
-	else {
-		Node* temp = list->head;
-		list->head = list->head->next;
-		list->head->prev = nullptr;
-		delete temp;
-	}
-	list->size--;
-	return LIST_SUCCESS;
+    if (list == nullptr) return LIST_ERROR_NULL;
+    if (list->size == 0) return LIST_ERROR_NOT_FOUND;
+    Node* temp = list->head;
+    if (list->size == 1) {
+        list->head = list->tail = nullptr;
+    }
+    else {
+        list->head = list->head->next;
+        list->head->prev = nullptr;
+    }
+    freeNode(temp);
+    list->size--;
+    return LIST_SUCCESS;
 }
 
 ListStatus deleteTail(dlist* list) {
-	if (list == nullptr || list->size == 0) return LIST_ERROR_NULL;
-	if (list->size == 1) {
-		delete list->tail;
-		list->tail = list->head = nullptr;
-	}
-	else {
-		Node* temp = list->tail;
-		list->tail = list->tail->prev;
-		list->tail->next = nullptr;
-		delete temp;
-		temp = nullptr;
-	}
-	list->size--;
-	return LIST_SUCCESS;
+    if (list == nullptr) return LIST_ERROR_NULL;
+    if (list->size == 0) return LIST_ERROR_NOT_FOUND;
+    Node* temp = list->tail;
+    if (list->size == 1) {
+        list->head = list->tail = nullptr;
+    }
+    else {
+        list->tail = list->tail->prev;
+        list->tail->next = nullptr;
+    }
+    freeNode(temp);
+    list->size--;
+    return LIST_SUCCESS;
 }
 
 ListStatus deleteAt(dlist* list, int position) {
-	if (list == nullptr || list->size == 0) return LIST_ERROR_NULL;
-	if (position < 1 || position > list->size) return LIST_ERROR_INVALID_POSITION;
-	if (list->size == 0 || position == 1) return deleteHead(list);
-	if (position == list->size) return deleteTail(list);
-	Node* prev, * current;
-	current = list->head;
-	prev = nullptr;
-	for (int i = 2; i <= position; i++) {
-		prev = current;
-		current = current->next;
-		if (i == position) {
-			prev->next = current->next;
-			current->next->prev = prev;
-		}
-	}
-	delete current;
-	current = nullptr;
-	list->size--;
-	return LIST_SUCCESS;
+    if (list == nullptr) return LIST_ERROR_NULL;
+    if (list->size == 0) return LIST_ERROR_NOT_FOUND;
+    if (position < 1 || position > list->size) return LIST_ERROR_INVALID_POSITION;
+    if (position == 1) return deleteHead(list);
+    if (position == list->size) return deleteTail(list);
+    Node* current = list->head;
+    for (int i = 1; i < position; i++) {
+        current = current->next;
+    }
+    current->prev->next = current->next;
+    current->next->prev = current->prev;
+    freeNode(current);
+    list->size--;
+    return LIST_SUCCESS;
+}
+
+ListStatus deleteValue(dlist* list, const void* data) {
+    if (list == nullptr || data == nullptr) return LIST_ERROR_NULL;
+    if (list->size == 0) return LIST_ERROR_NOT_FOUND;
+    Node* current = list->head;
+    int position = 1;
+    while (current != nullptr) {
+        const char* a = (const char*)current->data;
+        const char* b = (const char*)data;
+        bool same = 1;
+        for (int i = 0; i < list->elemSize && same; i++) {
+            if (a[i] != b[i]) same = 0;
+        }
+        if (same) return deleteAt(list, position);
+        current = current->next;
+        position++;
+    }
+    return LIST_ERROR_NOT_FOUND;
 }
 
 ListStatus clearList(dlist* list) {
-	if (list == nullptr) return LIST_ERROR_NULL;
-	while (list->size != 0) {
-		deleteHead(list);
-	}
-	return LIST_SUCCESS;
+    if (list == nullptr) return LIST_ERROR_NULL;
+    while (list->size > 0) {
+        deleteHead(list);
+    }
+    return LIST_SUCCESS;
 }
 
-ListStatus destroyList(dlist* list) {
-	if (list == nullptr) return LIST_ERROR_NULL;
-	clearList(list);
-	delete list;
-	list = nullptr;
-	return LIST_SUCCESS;
+ListStatus destroyList(dlist*& list) {
+    if (list == nullptr) return LIST_ERROR_NULL;
+    clearList(list);
+    delete list;
+    list = nullptr;
+    return LIST_SUCCESS;
 }
 
+ListStatus reverseList(dlist* list) {
+    if (list == nullptr) return LIST_ERROR_NULL;
+    if (list->size <= 1) return LIST_SUCCESS;
+    Node* current = list->head;
+    Node* temp = nullptr;
+    while (current != nullptr) {
+        temp = current->next;
+        current->next = current->prev;
+        current->prev = temp;
+        current = temp;
+    }
+    temp = list->head;
+    list->head = list->tail;
+    list->tail = temp;
+    return LIST_SUCCESS;
+}
+
+ListIterator* createIterator(dlist* list) {
+    if (list == nullptr) return nullptr;
+    ListIterator* iterator = new (nothrow) ListIterator;
+    if (iterator == nullptr) return nullptr;
+    iterator->list = list;
+    iterator->current = nullptr;
+    return iterator;
+}
+
+ListStatus iteratorBegin(ListIterator* iterator) {
+    if (iterator == nullptr || iterator->list == nullptr) return LIST_ERROR_NULL;
+    iterator->current = iterator->list->head;
+    return LIST_SUCCESS;
+}
+
+ListStatus iteratorEnd(ListIterator* iterator) {
+    if (iterator == nullptr || iterator->list == nullptr) return LIST_ERROR_NULL;
+    iterator->current = iterator->list->tail;
+    return LIST_SUCCESS;
+}
+
+bool iteratorHasNext(const ListIterator* iterator) {
+    if (iterator == nullptr || iterator->list == nullptr || iterator->current == nullptr) return 0;
+    return iterator->current->next != nullptr;
+}
+
+bool iteratorHasPrev(const ListIterator* iterator) {
+    if (iterator == nullptr || iterator->list == nullptr || iterator->current == nullptr) return 0;
+    return iterator->current->prev != nullptr;
+}
+
+ListStatus iteratorNext(ListIterator* iterator) {
+    if (iterator == nullptr || iterator->list == nullptr) return LIST_ERROR_NULL;
+    if (iterator->current == nullptr) return LIST_ERROR_NOT_FOUND;
+    if (iteratorHasNext(iterator)) {
+        iterator->current = iterator->current->next;
+        return LIST_SUCCESS;
+    }
+    return LIST_END;
+}
+
+ListStatus iteratorPrev(ListIterator* iterator) {
+    if (iterator == nullptr || iterator->list == nullptr) return LIST_ERROR_NULL;
+    if (iterator->current == nullptr) return LIST_ERROR_NOT_FOUND;
+    if (iteratorHasPrev(iterator)) {
+        iterator->current = iterator->current->prev;
+        return LIST_SUCCESS;
+    }
+    return LIST_END;
+}
+
+const void* iteratorValue(const ListIterator* iterator) {
+    if (iterator == nullptr || iterator->current == nullptr || iterator->list == nullptr) return nullptr;
+    return iterator->current->data;
+}
+
+ListStatus destroyIterator(ListIterator*& iterator) {
+    if (iterator == nullptr) return LIST_ERROR_NULL;
+    delete iterator;
+    iterator = nullptr;
+    return LIST_SUCCESS;
+}
