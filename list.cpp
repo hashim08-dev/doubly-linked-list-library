@@ -207,6 +207,58 @@ ListStatus reverseList(dlist* list) {
     return LIST_SUCCESS;
 }
 
+static int typeSize(int type) {
+    switch (type) {
+    case 1:  return sizeof(char);
+    case 2:  return sizeof(int);
+    case 3:  return sizeof(float);
+    case 4:  return sizeof(double);
+    default: return 0;
+    }
+}
+
+static int compareData(const void* a, const void* b, int type) {
+    switch (type) {
+    case 1: {
+        char x = *(const char*)a, y = *(const char*)b;
+        return (x > y) - (x < y);
+    }
+    case 2: {
+        int x = *(const int*)a, y = *(const int*)b;
+        return (x > y) - (x < y);
+    }
+    case 3: {
+        float x = *(const float*)a, y = *(const float*)b;
+        return (x > y) - (x < y);
+    }
+    case 4: {
+        double x = *(const double*)a, y = *(const double*)b;
+        return (x > y) - (x < y);
+    }
+    }
+    return 0;
+}
+
+ListStatus selectionSort(dlist* list, int type) {
+    if (list == nullptr) return LIST_ERROR_NULL;
+    if (typeSize(type) == 0 || typeSize(type) != list->elemSize) return LIST_ERROR_NULL;
+    if (list->size <= 1) return LIST_SUCCESS;
+    for (Node* i = list->head; i->next != nullptr; i = i->next) {
+        Node* smallest = i;
+        for (Node* j = i->next; j != nullptr; j = j->next) {
+            if (compareData(j->data, smallest->data, type) < 0) {
+                smallest = j;
+            }
+        }
+        if (smallest != i) {
+            void* temp = i->data;
+            i->data = smallest->data;
+            smallest->data = temp;
+        }
+    }
+    return LIST_SUCCESS;
+}
+
 ListIterator* createIterator(dlist* list) {
     if (list == nullptr) return nullptr;
     ListIterator* iterator = new (nothrow) ListIterator;
