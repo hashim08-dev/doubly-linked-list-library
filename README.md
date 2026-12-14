@@ -9,20 +9,21 @@ A beginner-friendly, C-style doubly linked list written from scratch in C++. It 
 * **1-Based Indexing:** Positions start at `1` instead of `0`.
 * **Opaque Handles:** The node structure is hidden in `list.cpp`. Users only see `dlist` and `ListIterator` pointers.
 * **Traversal Without Nodes:** An iterator moves forwards and backwards through the list without exposing the nodes.
+* **Built-In Sorting:** `selectionSort` sorts lists of `char`, `int`, `float` or `double` elements in ascending order.
 * **Safe Error Handling:** Every function returns a `ListStatus` code (or `nullptr` / `-1` where documented) instead of crashing on bad input.
 * **Manual Memory Management:** Nodes and lists use `new (nothrow)` / `delete`, and element data uses `malloc` / `free`.
 
 ## Files Included
 
 * `list.h` — Public function declarations (each documented with purpose, parameters, return values and error cases), the opaque `dlist` and `ListIterator` types, and the `ListStatus` codes.
-* `list.cpp` — The doubly linked list implementation, node memory management and iterator code.
+* `list.cpp` — The doubly linked list implementation, node memory management, sorting and iterator code.
 
 ## Status Codes
 
 | Code | Meaning |
 |---|---|
 | `LIST_SUCCESS` | The operation worked |
-| `LIST_ERROR_NULL` | A null pointer was passed |
+| `LIST_ERROR_NULL` | A null pointer was passed (`selectionSort` also returns this for an invalid type or a type whose size doesn't match the list's element size) |
 | `LIST_ERROR_INVALID_POSITION` | The position is out of range |
 | `LIST_ERROR_ALLOCATION` | Memory could not be allocated |
 | `LIST_ERROR_NOT_FOUND` | The list is empty, the value isn't in the list, or the iterator has no current element |
@@ -48,6 +49,7 @@ A beginner-friendly, C-style doubly linked list written from scratch in C++. It 
 
 ### Other Operations
 * `reverseList(dlist* list)` — Reverses the list in place by relinking the nodes (no new nodes are created). An empty or one-element list is left as is and returns `LIST_SUCCESS`.
+* `selectionSort(dlist* list, int type)` — Sorts the list in ascending order using selection sort. `type` tells the list how to compare the elements: `1` = `char`, `2` = `int`, `3` = `float`, `4` = `double`. Returns `LIST_ERROR_NULL` if `list` is null, if `type` is not `1` to `4`, or if the size of that type doesn't match the list's element size. An empty or one-element list is left as is and returns `LIST_SUCCESS`.
 * `getSize(const dlist* list)` — Returns the number of elements, or `-1` if `list` is `nullptr`.
 
 ### Iterator
@@ -61,8 +63,6 @@ A beginner-friendly, C-style doubly linked list written from scratch in C++. It 
 * `iteratorValue(const ListIterator* iterator)` — Returns a pointer to the current element's data, or `nullptr` if there is none.
 * `destroyIterator(ListIterator*& iterator)` — Frees the iterator and sets your pointer to `nullptr`.
 
-```
-
 ## Things to Know
 
 * The list stores copies. Your original variable can go out of scope or change after inserting, and the list is not affected.
@@ -70,4 +70,6 @@ A beginner-friendly, C-style doubly linked list written from scratch in C++. It 
 * Iterators and deletion. The list does not track its iterators. If you delete the element an iterator is on, that iterator is left dangling, so move it or destroy it first. Destroy all iterators before calling `destroyList`.
 * `deleteValue` compares every byte of the element. For structs, make sure unused bytes are the same each time (for example, give fields default values so the struct starts zero-filled).
 * Check the iterator on empty lists. `iteratorValue` returns `nullptr` when there is no current element, so check `getSize` or the return value before using it.
-* Not implemented yet: searching and sorting.
+* `selectionSort` swaps the data between nodes instead of relinking the nodes. Iterators stay valid after a sort, but they stay on the same *position*, so the element they point at changes. A pointer you got from `iteratorValue` before sorting follows its data to a new position.
+* `selectionSort` only compares `char`, `int`, `float` and `double`. To sort structs (like songs), copy them out, sort them yourself and insert them back.
+* Not implemented yet: searching.
