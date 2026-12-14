@@ -89,6 +89,12 @@ ListStatus destroyList(dlist*& list);
 // error cases: LIST_ERROR_NULL if list is null
 ListStatus reverseList(dlist* list);
 
+// purpose: sorts the list in ascending order using selection sort
+// parameters: the list to sort, type of the stored elements (1 = char, 2 = int, 3 = float, 4 = double)
+// return values: LIST_SUCCESS (also when the list has 0 or 1 elements, nothing to do)
+// error cases: LIST_ERROR_NULL if list is null, if type is not 1 to 4, or if the type's size doesn't match the list's element size
+ListStatus selectionSort(dlist* list, int type);
+
 // purpose: gets the number of elements in the list
 // parameters: the list to check
 // return values: the number of elements
