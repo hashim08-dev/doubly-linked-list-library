@@ -72,4 +72,3 @@ A beginner-friendly, C-style doubly linked list written from scratch in C++. It 
 * Check the iterator on empty lists. `iteratorValue` returns `nullptr` when there is no current element, so check `getSize` or the return value before using it.
 * `selectionSort` swaps the data between nodes instead of relinking the nodes. Iterators stay valid after a sort, but they stay on the same *position*, so the element they point at changes. A pointer you got from `iteratorValue` before sorting follows its data to a new position.
 * `selectionSort` only compares `char`, `int`, `float` and `double`. To sort structs (like songs), copy them out, sort them yourself and insert them back.
-* Not implemented yet: searching.
