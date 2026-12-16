@@ -1,0 +1,753 @@
+==514== Memcheck, a memory error detector
+==514== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==514== Using Valgrind-3.26.0 and LibVEX; rerun with -h for copyright info
+==514== Command: ./MusicQueue
+==514== 
+-> QUEUE_SUCCESS
+
+===== MUSIC QUEUE =====
+ 1. Add song (end)
+ 2. Add song (at position)
+ 3. Remove song (last)
+ 4. Remove song (at position)
+ 5. Move song
+ 6. Display queue
+ 7. Play (p = pause, n = next, b = back, e = exit)
+ 8. Search and play
+ 9. Delete queue
+10. Create queue
+11. Reverse queue
+12. Save playlist to file
+13. Load playlist from file
+14. Sort queue
+ 0. Exit
+Choice: Title: Artist: Duration in seconds: Added test successfully
+-> QUEUE_SUCCESS
+
+===== MUSIC QUEUE =====
+ 1. Add song (end)
+ 2. Add song (at position)
+ 3. Remove song (last)
+ 4. Remove song (at position)
+ 5. Move song
+ 6. Display queue
+ 7. Play (p = pause, n = next, b = back, e = exit)
+ 8. Search and play
+ 9. Delete queue
+10. Create queue
+11. Reverse queue
+12. Save playlist to file
+13. Load playlist from file
+14. Sort queue
+ 0. Exit
+Choice: Title: Artist: Duration in seconds: Position: Invalid position!
+-> QUEUE_ERROR_INVALID_POSITION
+
+===== MUSIC QUEUE =====
+ 1. Add song (end)
+ 2. Add song (at position)
+ 3. Remove song (last)
+ 4. Remove song (at position)
+ 5. Move song
+ 6. Display queue
+ 7. Play (p = pause, n = next, b = back, e = exit)
+ 8. Search and play
+ 9. Delete queue
+10. Create queue
+11. Reverse queue
+12. Save playlist to file
+13. Load playlist from file
+14. Sort queue
+ 0. Exit
+Choice: Title: Artist: Duration in seconds: Position: Added test2 successfully
+-> QUEUE_SUCCESS
+
+===== MUSIC QUEUE =====
+ 1. Add song (end)
+ 2. Add song (at position)
+ 3. Remove song (last)
+ 4. Remove song (at position)
+ 5. Move song
+ 6. Display queue
+ 7. Play (p = pause, n = next, b = back, e = exit)
+ 8. Search and play
+ 9. Delete queue
+10. Create queue
+11. Reverse queue
+12. Save playlist to file
+13. Load playlist from file
+14. Sort queue
+ 0. Exit
+Choice: Title: Artist: Duration in seconds: Position: Added test3 successfully
+-> QUEUE_SUCCESS
+
+===== MUSIC QUEUE =====
+ 1. Add song (end)
+ 2. Add song (at position)
+ 3. Remove song (last)
+ 4. Remove song (at position)
+ 5. Move song
+ 6. Display queue
+ 7. Play (p = pause, n = next, b = back, e = exit)
+ 8. Search and play
+ 9. Delete queue
+10. Create queue
+11. Reverse queue
+12. Save playlist to file
+13. Load playlist from file
+14. Sort queue
+ 0. Exit
+Choice: 1. test3 by hashim3 (2:06)
+2. test by hashim (2:03)
+3. test2 by hashim2 (2:05)
+
+===== MUSIC QUEUE =====
+ 1. Add song (end)
+ 2. Add song (at position)
+ 3. Remove song (last)
+ 4. Remove song (at position)
+ 5. Move song
+ 6. Display queue
+ 7. Play (p = pause, n = next, b = back, e = exit)
+ 8. Search and play
+ 9. Delete queue
+10. Create queue
+11. Reverse queue
+12. Save playlist to file
+13. Load playlist from file
+14. Sort queue
+ 0. Exit
+Choice: Removed song successfully!
+-> QUEUE_SUCCESS
+
+===== MUSIC QUEUE =====
+ 1. Add song (end)
+ 2. Add song (at position)
+ 3. Remove song (last)
+ 4. Remove song (at position)
+ 5. Move song
+ 6. Display queue
+ 7. Play (p = pause, n = next, b = back, e = exit)
+ 8. Search and play
+ 9. Delete queue
+10. Create queue
+11. Reverse queue
+12. Save playlist to file
+13. Load playlist from file
+14. Sort queue
+ 0. Exit
+Choice: Position: Invalid position!
+-> QUEUE_ERROR_INVALID_POSITION
+
+===== MUSIC QUEUE =====
+ 1. Add song (end)
+ 2. Add song (at position)
+ 3. Remove song (last)
+ 4. Remove song (at position)
+ 5. Move song
+ 6. Display queue
+ 7. Play (p = pause, n = next, b = back, e = exit)
+ 8. Search and play
+ 9. Delete queue
+10. Create queue
+11. Reverse queue
+12. Save playlist to file
+13. Load playlist from file
+14. Sort queue
+ 0. Exit
+Choice: Position: Removed song successfully!
+-> QUEUE_SUCCESS
+
+===== MUSIC QUEUE =====
+ 1. Add song (end)
+ 2. Add song (at position)
+ 3. Remove song (last)
+ 4. Remove song (at position)
+ 5. Move song
+ 6. Display queue
+ 7. Play (p = pause, n = next, b = back, e = exit)
+ 8. Search and play
+ 9. Delete queue
+10. Create queue
+11. Reverse queue
+12. Save playlist to file
+13. Load playlist from file
+14. Sort queue
+ 0. Exit
+Choice: Position: Invalid position!
+-> QUEUE_ERROR_INVALID_POSITION
+
+===== MUSIC QUEUE =====
+ 1. Add song (end)
+ 2. Add song (at position)
+ 3. Remove song (last)
+ 4. Remove song (at position)
+ 5. Move song
+ 6. Display queue
+ 7. Play (p = pause, n = next, b = back, e = exit)
+ 8. Search and play
+ 9. Delete queue
+10. Create queue
+11. Reverse queue
+12. Save playlist to file
+13. Load playlist from file
+14. Sort queue
+ 0. Exit
+Choice: Position: Removed song successfully!
+-> QUEUE_SUCCESS
+
+===== MUSIC QUEUE =====
+ 1. Add song (end)
+ 2. Add song (at position)
+ 3. Remove song (last)
+ 4. Remove song (at position)
+ 5. Move song
+ 6. Display queue
+ 7. Play (p = pause, n = next, b = back, e = exit)
+ 8. Search and play
+ 9. Delete queue
+10. Create queue
+11. Reverse queue
+12. Save playlist to file
+13. Load playlist from file
+14. Sort queue
+ 0. Exit
+Choice: Queue is empty!
+
+===== MUSIC QUEUE =====
+ 1. Add song (end)
+ 2. Add song (at position)
+ 3. Remove song (last)
+ 4. Remove song (at position)
+ 5. Move song
+ 6. Display queue
+ 7. Play (p = pause, n = next, b = back, e = exit)
+ 8. Search and play
+ 9. Delete queue
+10. Create queue
+11. Reverse queue
+12. Save playlist to file
+13. Load playlist from file
+14. Sort queue
+ 0. Exit
+Choice: -> QUEUE_ERROR_NO_SONGS
+
+===== MUSIC QUEUE =====
+ 1. Add song (end)
+ 2. Add song (at position)
+ 3. Remove song (last)
+ 4. Remove song (at position)
+ 5. Move song
+ 6. Display queue
+ 7. Play (p = pause, n = next, b = back, e = exit)
+ 8. Search and play
+ 9. Delete queue
+10. Create queue
+11. Reverse queue
+12. Save playlist to file
+13. Load playlist from file
+14. Sort queue
+ 0. Exit
+Choice: -> QUEUE_SUCCESS
+
+===== MUSIC QUEUE =====
+ 1. Add song (end)
+ 2. Add song (at position)
+ 3. Remove song (last)
+ 4. Remove song (at position)
+ 5. Move song
+ 6. Display queue
+ 7. Play (p = pause, n = next, b = back, e = exit)
+ 8. Search and play
+ 9. Delete queue
+10. Create queue
+11. Reverse queue
+12. Save playlist to file
+13. Load playlist from file
+14. Sort queue
+ 0. Exit
+Choice: Queue doesn't exist!
+
+===== MUSIC QUEUE =====
+ 1. Add song (end)
+ 2. Add song (at position)
+ 3. Remove song (last)
+ 4. Remove song (at position)
+ 5. Move song
+ 6. Display queue
+ 7. Play (p = pause, n = next, b = back, e = exit)
+ 8. Search and play
+ 9. Delete queue
+10. Create queue
+11. Reverse queue
+12. Save playlist to file
+13. Load playlist from file
+14. Sort queue
+ 0. Exit
+Choice: -> QUEUE_ERROR_NULL
+
+===== MUSIC QUEUE =====
+ 1. Add song (end)
+ 2. Add song (at position)
+ 3. Remove song (last)
+ 4. Remove song (at position)
+ 5. Move song
+ 6. Display queue
+ 7. Play (p = pause, n = next, b = back, e = exit)
+ 8. Search and play
+ 9. Delete queue
+10. Create queue
+11. Reverse queue
+12. Save playlist to file
+13. Load playlist from file
+14. Sort queue
+ 0. Exit
+Choice: Sort by (1 = title, 2 = artist, 3 = duration): -> QUEUE_ERROR_NULL
+Queue doesn't exist!
+
+===== MUSIC QUEUE =====
+ 1. Add song (end)
+ 2. Add song (at position)
+ 3. Remove song (last)
+ 4. Remove song (at position)
+ 5. Move song
+ 6. Display queue
+ 7. Play (p = pause, n = next, b = back, e = exit)
+ 8. Search and play
+ 9. Delete queue
+10. Create queue
+11. Reverse queue
+12. Save playlist to file
+13. Load playlist from file
+14. Sort queue
+ 0. Exit
+Choice: -> QUEUE_ERROR_NULL
+
+===== MUSIC QUEUE =====
+ 1. Add song (end)
+ 2. Add song (at position)
+ 3. Remove song (last)
+ 4. Remove song (at position)
+ 5. Move song
+ 6. Display queue
+ 7. Play (p = pause, n = next, b = back, e = exit)
+ 8. Search and play
+ 9. Delete queue
+10. Create queue
+11. Reverse queue
+12. Save playlist to file
+13. Load playlist from file
+14. Sort queue
+ 0. Exit
+Choice: Queue doesn't exist!
+
+===== MUSIC QUEUE =====
+ 1. Add song (end)
+ 2. Add song (at position)
+ 3. Remove song (last)
+ 4. Remove song (at position)
+ 5. Move song
+ 6. Display queue
+ 7. Play (p = pause, n = next, b = back, e = exit)
+ 8. Search and play
+ 9. Delete queue
+10. Create queue
+11. Reverse queue
+12. Save playlist to file
+13. Load playlist from file
+14. Sort queue
+ 0. Exit
+Choice: -> QUEUE_SUCCESS
+
+===== MUSIC QUEUE =====
+ 1. Add song (end)
+ 2. Add song (at position)
+ 3. Remove song (last)
+ 4. Remove song (at position)
+ 5. Move song
+ 6. Display queue
+ 7. Play (p = pause, n = next, b = back, e = exit)
+ 8. Search and play
+ 9. Delete queue
+10. Create queue
+11. Reverse queue
+12. Save playlist to file
+13. Load playlist from file
+14. Sort queue
+ 0. Exit
+Choice: Added blinding lights successfully
+Added xyz successfully
+Added creep successfully
+Added last call successfully
+Added to bid you farewell successfully
+Added die for you successfully
+-> QUEUE_SUCCESS
+
+===== MUSIC QUEUE =====
+ 1. Add song (end)
+ 2. Add song (at position)
+ 3. Remove song (last)
+ 4. Remove song (at position)
+ 5. Move song
+ 6. Display queue
+ 7. Play (p = pause, n = next, b = back, e = exit)
+ 8. Search and play
+ 9. Delete queue
+10. Create queue
+11. Reverse queue
+12. Save playlist to file
+13. Load playlist from file
+14. Sort queue
+ 0. Exit
+Choice: 1. blinding lights by weeknd (3:58)
+2. xyz by hashim (112:47)
+3. creep by radiohead (8:33)
+4. last call by kanye west (12:03)
+5. to bid you farewell by opeth (21:13)
+6. die for you by joji (6:27)
+
+===== MUSIC QUEUE =====
+ 1. Add song (end)
+ 2. Add song (at position)
+ 3. Remove song (last)
+ 4. Remove song (at position)
+ 5. Move song
+ 6. Display queue
+ 7. Play (p = pause, n = next, b = back, e = exit)
+ 8. Search and play
+ 9. Delete queue
+10. Create queue
+11. Reverse queue
+12. Save playlist to file
+13. Load playlist from file
+14. Sort queue
+ 0. Exit
+Choice: -> QUEUE_SUCCESS
+
+===== MUSIC QUEUE =====
+ 1. Add song (end)
+ 2. Add song (at position)
+ 3. Remove song (last)
+ 4. Remove song (at position)
+ 5. Move song
+ 6. Display queue
+ 7. Play (p = pause, n = next, b = back, e = exit)
+ 8. Search and play
+ 9. Delete queue
+10. Create queue
+11. Reverse queue
+12. Save playlist to file
+13. Load playlist from file
+14. Sort queue
+ 0. Exit
+Choice: 1. die for you by joji (6:27)
+2. to bid you farewell by opeth (21:13)
+3. last call by kanye west (12:03)
+4. creep by radiohead (8:33)
+5. xyz by hashim (112:47)
+6. blinding lights by weeknd (3:58)
+
+===== MUSIC QUEUE =====
+ 1. Add song (end)
+ 2. Add song (at position)
+ 3. Remove song (last)
+ 4. Remove song (at position)
+ 5. Move song
+ 6. Display queue
+ 7. Play (p = pause, n = next, b = back, e = exit)
+ 8. Search and play
+ 9. Delete queue
+10. Create queue
+11. Reverse queue
+12. Save playlist to file
+13. Load playlist from file
+14. Sort queue
+ 0. Exit
+Choice: Sort by (1 = title, 2 = artist, 3 = duration): -> QUEUE_SUCCESS
+1. blinding lights by weeknd (3:58)
+2. creep by radiohead (8:33)
+3. die for you by joji (6:27)
+4. last call by kanye west (12:03)
+5. to bid you farewell by opeth (21:13)
+6. xyz by hashim (112:47)
+
+===== MUSIC QUEUE =====
+ 1. Add song (end)
+ 2. Add song (at position)
+ 3. Remove song (last)
+ 4. Remove song (at position)
+ 5. Move song
+ 6. Display queue
+ 7. Play (p = pause, n = next, b = back, e = exit)
+ 8. Search and play
+ 9. Delete queue
+10. Create queue
+11. Reverse queue
+12. Save playlist to file
+13. Load playlist from file
+14. Sort queue
+ 0. Exit
+Choice: Sort by (1 = title, 2 = artist, 3 = duration): -> QUEUE_SUCCESS
+1. xyz by hashim (112:47)
+2. die for you by joji (6:27)
+3. last call by kanye west (12:03)
+4. to bid you farewell by opeth (21:13)
+5. creep by radiohead (8:33)
+6. blinding lights by weeknd (3:58)
+
+===== MUSIC QUEUE =====
+ 1. Add song (end)
+ 2. Add song (at position)
+ 3. Remove song (last)
+ 4. Remove song (at position)
+ 5. Move song
+ 6. Display queue
+ 7. Play (p = pause, n = next, b = back, e = exit)
+ 8. Search and play
+ 9. Delete queue
+10. Create queue
+11. Reverse queue
+12. Save playlist to file
+13. Load playlist from file
+14. Sort queue
+ 0. Exit
+Choice: Sort by (1 = title, 2 = artist, 3 = duration): -> QUEUE_SUCCESS
+1. blinding lights by weeknd (3:58)
+2. die for you by joji (6:27)
+3. creep by radiohead (8:33)
+4. last call by kanye west (12:03)
+5. to bid you farewell by opeth (21:13)
+6. xyz by hashim (112:47)
+
+===== MUSIC QUEUE =====
+ 1. Add song (end)
+ 2. Add song (at position)
+ 3. Remove song (last)
+ 4. Remove song (at position)
+ 5. Move song
+ 6. Display queue
+ 7. Play (p = pause, n = next, b = back, e = exit)
+ 8. Search and play
+ 9. Delete queue
+10. Create queue
+11. Reverse queue
+12. Save playlist to file
+13. Load playlist from file
+14. Sort queue
+ 0. Exit
+Choice: Removed song successfully!
+-> QUEUE_SUCCESS
+
+===== MUSIC QUEUE =====
+ 1. Add song (end)
+ 2. Add song (at position)
+ 3. Remove song (last)
+ 4. Remove song (at position)
+ 5. Move song
+ 6. Display queue
+ 7. Play (p = pause, n = next, b = back, e = exit)
+ 8. Search and play
+ 9. Delete queue
+10. Create queue
+11. Reverse queue
+12. Save playlist to file
+13. Load playlist from file
+14. Sort queue
+ 0. Exit
+Choice: Position: Removed song successfully!
+-> QUEUE_SUCCESS
+
+===== MUSIC QUEUE =====
+ 1. Add song (end)
+ 2. Add song (at position)
+ 3. Remove song (last)
+ 4. Remove song (at position)
+ 5. Move song
+ 6. Display queue
+ 7. Play (p = pause, n = next, b = back, e = exit)
+ 8. Search and play
+ 9. Delete queue
+10. Create queue
+11. Reverse queue
+12. Save playlist to file
+13. Load playlist from file
+14. Sort queue
+ 0. Exit
+Choice: 1. blinding lights by weeknd (3:58)
+2. creep by radiohead (8:33)
+3. last call by kanye west (12:03)
+4. to bid you farewell by opeth (21:13)
+
+===== MUSIC QUEUE =====
+ 1. Add song (end)
+ 2. Add song (at position)
+ 3. Remove song (last)
+ 4. Remove song (at position)
+ 5. Move song
+ 6. Display queue
+ 7. Play (p = pause, n = next, b = back, e = exit)
+ 8. Search and play
+ 9. Delete queue
+10. Create queue
+11. Reverse queue
+12. Save playlist to file
+13. Load playlist from file
+14. Sort queue
+ 0. Exit
+Choice: blinding lights by weeknd (3:58)
+[------------------------------------------------------------][============================================================
+creep by radiohead (8:33)
+[------------------------------------------------------------][============================================================
+last call by kanye west (12:03)
+[------------------------------------------------------------][============================================================
+to bid you farewell by opeth (21:13)
+[------------------------------------------------------------][============================================================
+
+-> END_OF_QUEUE
+
+===== MUSIC QUEUE =====
+ 1. Add song (end)
+ 2. Add song (at position)
+ 3. Remove song (last)
+ 4. Remove song (at position)
+ 5. Move song
+ 6. Display queue
+ 7. Play (p = pause, n = next, b = back, e = exit)
+ 8. Search and play
+ 9. Delete queue
+10. Create queue
+11. Reverse queue
+12. Save playlist to file
+13. Load playlist from file
+14. Sort queue
+ 0. Exit
+Choice: Title: Artist: Duration in seconds: Position: Added test4 successfully
+-> QUEUE_SUCCESS
+
+===== MUSIC QUEUE =====
+ 1. Add song (end)
+ 2. Add song (at position)
+ 3. Remove song (last)
+ 4. Remove song (at position)
+ 5. Move song
+ 6. Display queue
+ 7. Play (p = pause, n = next, b = back, e = exit)
+ 8. Search and play
+ 9. Delete queue
+10. Create queue
+11. Reverse queue
+12. Save playlist to file
+13. Load playlist from file
+14. Sort queue
+ 0. Exit
+Choice: 1. blinding lights by weeknd (3:58)
+2. creep by radiohead (8:33)
+3. test4 by hashim4 (2:07)
+4. last call by kanye west (12:03)
+5. to bid you farewell by opeth (21:13)
+
+===== MUSIC QUEUE =====
+ 1. Add song (end)
+ 2. Add song (at position)
+ 3. Remove song (last)
+ 4. Remove song (at position)
+ 5. Move song
+ 6. Display queue
+ 7. Play (p = pause, n = next, b = back, e = exit)
+ 8. Search and play
+ 9. Delete queue
+10. Create queue
+11. Reverse queue
+12. Save playlist to file
+13. Load playlist from file
+14. Sort queue
+ 0. Exit
+Choice: Title to search: test4 by hashim4 (2:07)
+[------------------------------------------------------------][============================================================
+last call by kanye west (12:03)
+[------------------------------------------------------------][============================================================
+to bid you farewell by opeth (21:13)
+[------------------------------------------------------------][============================================================
+
+-> END_OF_QUEUE
+
+===== MUSIC QUEUE =====
+ 1. Add song (end)
+ 2. Add song (at position)
+ 3. Remove song (last)
+ 4. Remove song (at position)
+ 5. Move song
+ 6. Display queue
+ 7. Play (p = pause, n = next, b = back, e = exit)
+ 8. Search and play
+ 9. Delete queue
+10. Create queue
+11. Reverse queue
+12. Save playlist to file
+13. Load playlist from file
+14. Sort queue
+ 0. Exit
+Choice: -> QUEUE_SUCCESS
+
+===== MUSIC QUEUE =====
+ 1. Add song (end)
+ 2. Add song (at position)
+ 3. Remove song (last)
+ 4. Remove song (at position)
+ 5. Move song
+ 6. Display queue
+ 7. Play (p = pause, n = next, b = back, e = exit)
+ 8. Search and play
+ 9. Delete queue
+10. Create queue
+11. Reverse queue
+12. Save playlist to file
+13. Load playlist from file
+14. Sort queue
+ 0. Exit
+Choice: Queue already exists, delete it first.
+
+===== MUSIC QUEUE =====
+ 1. Add song (end)
+ 2. Add song (at position)
+ 3. Remove song (last)
+ 4. Remove song (at position)
+ 5. Move song
+ 6. Display queue
+ 7. Play (p = pause, n = next, b = back, e = exit)
+ 8. Search and play
+ 9. Delete queue
+10. Create queue
+11. Reverse queue
+12. Save playlist to file
+13. Load playlist from file
+14. Sort queue
+ 0. Exit
+Choice: -> QUEUE_SUCCESS
+
+===== MUSIC QUEUE =====
+ 1. Add song (end)
+ 2. Add song (at position)
+ 3. Remove song (last)
+ 4. Remove song (at position)
+ 5. Move song
+ 6. Display queue
+ 7. Play (p = pause, n = next, b = back, e = exit)
+ 8. Search and play
+ 9. Delete queue
+10. Create queue
+11. Reverse queue
+12. Save playlist to file
+13. Load playlist from file
+14. Sort queue
+ 0. Exit
+Choice: Goodbye!
+==514== 
+==514== HEAP SUMMARY:
+==514==     in use at exit: 0 bytes in 0 blocks
+==514==   total heap usage: 96 allocs, 96 frees, 106,856 bytes allocated
+==514== 
+==514== All heap blocks were freed -- no leaks are possible
+==514== 
+==514== For lists of detected and suppressed errors, rerun with: -s
+==514== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
